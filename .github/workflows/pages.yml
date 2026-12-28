@@ -44,12 +44,12 @@ jobs:
       - name: Check the site before deploying
         run: |
           set -euo pipefail
-          test -f website/index.html || { echo "::error::website/index.html is missing."; exit 1; }
+          test -f index.html || { echo "::error::index.html is missing."; exit 1; }
           # Every local file the page references must exist, so a broken image never goes live.
           missing=0
-          for f in $(grep -oE '(href|src|content|srcset)="(assets/[^"]+)"' website/index.html \
+          for f in $(grep -oE '(href|src|content|srcset)="(website/[^"]+)"' index.html \
                       | sed -E 's/^[a-z]+="//; s/"$//' | sort -u); do
-            [ -f "website/$f" ] || { echo "::error::website/index.html references $f, which is not in the repository."; missing=1; }
+            [ -f "$f" ] || { echo "::error::index.html references $f, which is not in the repository."; missing=1; }
           done
           exit $missing
 
@@ -57,8 +57,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp -r website/. _site/
-          rm -f _site/README.md
+          cp index.html _site/
+          cp -r website _site/
+          rm -f _site/website/README.md
           # Plain static files: no Jekyll processing.
           touch _site/.nojekyll
           find _site -type f | sort
