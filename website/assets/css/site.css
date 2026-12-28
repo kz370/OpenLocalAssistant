@@ -118,7 +118,8 @@ kbd { border-bottom-width: 2px; white-space: nowrap; }
 .btn:hover { border-color: var(--primary); color: var(--primary); }
 .btn--primary { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
 .btn--primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-contrast); }
-.btn--sm { height: 36px; padding: 0 14px; font-size: 14px; font-weight: 600; border-radius: 9px; white-space: nowrap; }
+.btn--sm { height: 36px; padding: 0 14px; font-size: 14px; font-weight: 600; border-radius: 9px; gap: 7px; white-space: nowrap; }
+.btn--sm svg { width: 16px; height: 16px; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
 /* Hero */
