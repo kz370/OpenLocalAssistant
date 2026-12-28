@@ -5,6 +5,35 @@
   "use strict";
 
   var REPO = "kz370/OpenLocalAssistant";
+  var themeToggle = document.getElementById("theme-toggle");
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("ola-site-theme", theme);
+    } catch (e) {
+      /* ignore storage restrictions */
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+      );
+    }
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", theme === "light" ? "#f3f5f4" : "#0e1312");
+    }
+  }
+
+  applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
+  }
 
   fetch("https://api.github.com/repos/" + REPO + "/releases/latest", {
     headers: { Accept: "application/vnd.github+json" },
