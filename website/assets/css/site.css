@@ -95,17 +95,17 @@ kbd { border-bottom-width: 2px; white-space: nowrap; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: var(--header-bg);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--line);
 }
-.site-header .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 650; text-decoration: none; letter-spacing: -0.01em; }
+.site-header .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-size: 15px; font-weight: 650; text-decoration: none; letter-spacing: -0.015em; white-space: nowrap; }
 .brand:hover { color: var(--fg); }
-.brand img { width: 30px; height: 30px; }
-.nav { display: flex; align-items: center; gap: 22px; margin-left: auto; }
-.nav a, .nav .omp-menu__btn { line-height: 1.4; }
-.nav a { color: var(--fg-muted); text-decoration: none; font-size: 15px; font-weight: 500; }
-.nav a:hover { color: var(--fg); }
+.brand img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
+.nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.nav a { padding: 7px 10px; border-radius: 7px; color: var(--fg-muted); text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.4; white-space: nowrap; transition: color 0.16s ease, background-color 0.16s ease; }
+.nav a:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
 
 /* Buttons */
 .btn {
@@ -118,7 +118,7 @@ kbd { border-bottom-width: 2px; white-space: nowrap; }
 .btn:hover { border-color: var(--primary); color: var(--primary); }
 .btn--primary { background: var(--primary); border-color: var(--primary); color: var(--primary-contrast); }
 .btn--primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-contrast); }
-.btn--sm { padding: 7px 14px; font-size: 14px; }
+.btn--sm { height: 36px; padding: 0 14px; font-size: 14px; font-weight: 600; border-radius: 9px; white-space: nowrap; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
 /* Hero */
