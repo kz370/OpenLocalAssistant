@@ -107,9 +107,9 @@ kbd { border-bottom-width: 2px; white-space: nowrap; }
 .nav a { padding: 7px 10px; border-radius: 7px; color: var(--fg-muted); text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.4; white-space: nowrap; transition: color 0.16s ease, background-color 0.16s ease; }
 .nav a:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
 
-.nav-gh { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--fg); font-size: 14px; font-weight: 500; line-height: 1.4; text-decoration: none; white-space: nowrap; transition: color 0.16s ease, background-color 0.16s ease; }
+.nav-gh { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--fg); text-decoration: none; transition: color 0.16s ease, background-color 0.16s ease; }
 .nav-gh:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); text-decoration: none; }
-.nav-gh svg { width: 16px; height: 16px; flex: none; }
+.nav-gh svg { width: 20px; height: 20px; flex: none; }
 
 /* Buttons */
 .btn {
